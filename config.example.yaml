@@ -1,0 +1,51 @@
+# 「电商图文创作师」配置文件
+# 首次运行任何脚本时，会自动复制此文件到 ~/ecom-poster-copywriter/config.yaml
+#
+# 本 skill 的所有「理解 / 写文案 / 选样例」工作都由你的 agent（OpenClaw / Cursor 里的 LLM）完成，
+# 不再独立调任何文本 / 视觉 / embedding API。
+# 唯一需要的外部 key 是 ARK_API_KEY（火山引擎，用于 Seedream 图片生成）。
+
+# ---------- 图片生成 Provider ----------
+image:
+  provider: seedream      # 可选：seedream / nano-banana / flux / jimeng（详见 IMAGE_PROVIDERS.md）
+  seedream:
+    # 可选模型：
+    #   doubao-seedream-5-0-260128  ← 最新，推荐
+    #   doubao-seedream-4-5-251128
+    #   doubao-seedream-4-0-250828
+    model: doubao-seedream-5-0-260128
+    base_url: https://ark.cn-beijing.volces.com/api/v3
+    # api_key 默认从环境变量 ARK_API_KEY 读，绝对不要写在这里
+    watermark: false
+    default_size: "2K"
+    timeout: 180
+
+# ---------- 生成默认值 ----------
+generation:
+  image_n: 2                  # 默认每次生成几张配图
+  default_aspect:
+    小红书: "3:4"
+    微博: "16:9"
+    抖音: "9:16"
+    淘宝: "1:1"
+
+# ---------- 极限词清单（agent 写完文案后自检用）----------
+forbidden_words:
+  - 最
+  - 最佳
+  - 最优
+  - 第一
+  - NO.1
+  - 独家
+  - 唯一
+  - 国家级
+  - 央视推荐
+  - 100%
+  - 绝对
+  - 永久
+  - 顶级
+  - 顶尖
+
+# ---------- 存储 ----------
+storage:
+  root: ~/ecom-poster-copywriter
